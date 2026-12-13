@@ -1,4 +1,4 @@
-# PDFMuenster
+# PDFMuenster Remediation & Evaluation
 
 **Accessible PDFs from existing PDFs. Open-source.**
 
