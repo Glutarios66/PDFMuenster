@@ -7,8 +7,20 @@
 [![veraPDF](https://img.shields.io/badge/validated%20with-veraPDF%201.30-orange.svg)](https://verapdf.org/)
 
 PDFMuenster turns untagged or badly tagged PDFs into tagged PDFs with a real structure tree, alternative texts,
-document language, title and bookmarks. No Word, LaTeX or other source file is needed. Rule-based processing runs
-offline; GenAI is used only where it helps (titles, figure descriptions, tables, structure refinement).
+document language, title and bookmarks. No Word, LaTeX or other source file is needed. **GenAI is what makes the result accessible, not only valid.** Rules can tag the structure of a PDF, but they cannot
+describe what a chart shows or choose a title that tells the reader what the document is about. PDFMuenster uses
+GenAI models for exactly these tasks:
+
+- **Alt text and long descriptions** for figures and charts
+- **Document titles** that describe the content instead of repeating a file name or chapter heading
+- **Complex tables** without ruling lines, and **formulas** as MathML with spoken text
+- **Structure refinement** for headings and reading order where the rules are uncertain
+
+In the final evaluation on 44 documents, the GenAI pipelines raised the quality score Q from 0.80 (rules only) to 0.84,
+and the share of outputs passing veraPDF from 31/44 to 44/44, because every figure received alt text.
+
+GenAI is used under control. Models only *propose* structure and texts for content that is already on the page, and
+the PDF is written by a deterministic writer. Every proposal is checked, and a step that fails is reported. Without a GenAI provider, PDFMuenster still runs fully offline with the rule-based pipeline.
 
 - **How good is the result?** On 14 real documents (213 pages) the quality score Q rises from 0.43 to 0.90, and all
   14 outputs pass veraPDF ([benchmark](#benchmark))
