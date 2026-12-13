@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../../.."
 T="tests/Technology Testing"
 RUNS="${RUNS:?set RUNS to a scratch directory}"
 set -a; . ./.env; set +a
-export PDFA11Y_ALLOW_EXTERNAL_AI=true PDFA11Y_LLM_PROVIDER=unigpt PDFA11Y_VLM_PROVIDER=unigpt
+export PDFA11Y_LLM_PROVIDER=unigpt PDFA11Y_VLM_PROVIDER=unigpt
 TOTAL_CAP=1.5
 PER_RUN=0.30
 declare -a CONFIGS=(

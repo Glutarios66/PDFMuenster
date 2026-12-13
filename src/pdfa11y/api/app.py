@@ -33,7 +33,7 @@ class RunOptions(BaseModel):
     # bring your own key: provider of the key sent in the X-AI-Key header (remediation roles llm and vlm only)
     ai_provider: Optional[Literal["openai", "anthropic", "gemini"]] = None
     ai_model: Optional[str] = Field(None, pattern=r"^[A-Za-z0-9._:/\-]{1,80}$",
-                                    description="model of ai_provider (default per provider, see docs/api.md)")
+                                    description="model of ai_provider (default per provider)")
 
 
 class JobAccepted(BaseModel):
@@ -456,7 +456,7 @@ def create_app(service: Optional[Service] = None, embedded_worker: Optional[bool
         return JobAccepted(job_id=new.job_id, run_ids=[new.id], links={new.id: f"/runs/{new.id}"})
 
     @app.post("/experiments", tags=["experiments"], status_code=202)
-    def experiment(spec: dict[str, Any] = Body(..., description="experiment spec (see docs/experiments.md)"), key: Optional[ApiKey] = Depends(current_key)):
+    def experiment(spec: dict[str, Any] = Body(..., description="experiment spec"), key: Optional[ApiKey] = Depends(current_key)):
         admin_only(key)
         from pdfa11y.application.experiments import ExperimentSpec, run_experiment
         try:

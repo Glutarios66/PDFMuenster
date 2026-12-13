@@ -11,7 +11,7 @@ CONFIGS = ["fb_baseline", "fh_hybrid", "v_gemma", "v_openai", "v_anthropic", "v_
 MIN_VLM_PAGE_SHARE = 0.95
 MODEL = {"fb_baseline": "– (rules)", "fh_hybrid": "gemma-4-31B-it (uniGPT)", "v_gemma": "gemma-4-31B-it (uniGPT)",
          "v_openai": "gpt-5.5", "v_anthropic": "claude-opus-5-5", "v_gemini": "gemini-3.5-flash"}
-# USD per 1M tokens (input, output); third-party price lists, see docs/technology-benchmark.md section 13
+# USD per 1M tokens (input, output); third-party price lists
 PRICES_EST = {"v_openai": (5.0, 30.0), "v_gemini": (1.5, 9.0)}
 DOCS = ["beispiel", "titel", "ueberschriften", "gpt", "db2518", "isced", "db2516", "db2522", "wissen", "plagiate",
         "erstsemester"]

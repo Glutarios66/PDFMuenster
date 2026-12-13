@@ -43,7 +43,6 @@ nötig ist. Die Werkzeuge nutzen dann den Master-Key als Schlüssel.
 
 ```bash
 # pdfa11y (.env)
-PDFA11Y_ALLOW_EXTERNAL_AI=true
 PDFA11Y_LLM_PROVIDER=litellm   PDFA11Y_LLM_MODEL=unigpt/gemma-4-31B-it
 PDFA11Y_VLM_PROVIDER=litellm   PDFA11Y_VLM_MODEL=unigpt/gemma-4-31B-it
 
@@ -59,7 +58,7 @@ sich vorsichtig: keine Bilder, und das Modell gilt als extern.
 | Feld | Wirkung |
 |---|---|
 | `supports_vision` | Bilder werden nur an Modelle mit `true` geschickt. Das schützt vor erfundenen Alternativtexten, etwa von `gpt-oss`. |
-| `data_stays_local` | Nur bei `true` (z. B. Ollama) ist keine Einwilligung zur Übermittlung nötig. Alles andere braucht `PDFA11Y_ALLOW_EXTERNAL_AI=true` bzw. `--allow-external`. |
+| `data_stays_local` | Nur bei `true` (z. B. Ollama) ist keine Einwilligung zur Übermittlung nötig. Bei pdfeval braucht alles andere `--allow-external`; bei pdfa11y gilt der eingetragene Key als Einwilligung. |
 | `min_output_tokens` | Mindestbudget für Reasoning-Modelle |
 | `json_mode` | `json_object` (Standard) oder `json_schema` |
 | `cost_unit` | `usd` oder `credits`. Credits werden nie als USD gezählt. |

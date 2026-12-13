@@ -107,7 +107,7 @@ def select_route(ir: DocumentIR, cfg: RouterConfig, allow_external_ai: bool) -> 
                                  "figures without a caption or formulas, where GenAI measurably helps, and a provider is enabled", f)
         reason = ("figures or formulas would benefit from GenAI, but no provider is available"
                   if not (llm.available and vlm.available) else
-                  "GenAI configured but external transmission is not allowed (PDFA11Y_ALLOW_EXTERNAL_AI)")
+                  "GenAI configured but external transmission is not allowed for this run")
         return RouteDecision("baseline", routes["baseline"], "R2b.genai_benefit_without_genai", reason, f, fallback_from="hybrid")
     if f["digital_figure_pages"] and cfg.captioned_figures_genai and "figures" in routes and vlm_ok:
         return RouteDecision("figures", routes["figures"], "R2c.captioned_figures",

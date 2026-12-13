@@ -40,8 +40,8 @@ class Settings:
     embedded_worker: bool = True
     verapdf_bin: str = "verapdf"
     tesseract_bin: str = "tesseract"
-    # GenAI: external transmission of document content must be explicitly enabled.
-    allow_external_ai: bool = False
+    # GenAI: a configured provider key counts as consent; a run can still forbid remote AI (deny_external_ai).
+    allow_external_ai: bool = True
     # REST API: "required" (every request except /health and the docs needs an API key) or "off" (local use)
     api_auth: str = "required"
     log_level: str = "INFO"
@@ -68,7 +68,6 @@ def get_settings() -> Settings:
         embedded_worker=_env_bool("PDFA11Y_EMBEDDED_WORKER", True),
         verapdf_bin=os.environ.get("PDFA11Y_VERAPDF_BIN", "verapdf"),
         tesseract_bin=os.environ.get("PDFA11Y_TESSERACT_BIN", "tesseract"),
-        allow_external_ai=_env_bool("PDFA11Y_ALLOW_EXTERNAL_AI", False),
         api_auth=os.environ.get("PDFA11Y_API_AUTH", "required").strip().lower(),
         log_level=os.environ.get("PDFA11Y_LOG_LEVEL", "INFO"),
         pdfeval_enabled=_env_bool("PDFA11Y_PDFEVAL", True),

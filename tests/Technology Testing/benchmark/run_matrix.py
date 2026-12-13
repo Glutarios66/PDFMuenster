@@ -97,8 +97,9 @@ def run_one(cfg: str, d: dict, rep: int, dry: bool) -> None:
             return
         ai = False
     out.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, PDFA11Y_AUTO_OUT="off", TESSDATA_PREFIX=str(ROOT / "var/models/tessdata"),
-               PDFA11Y_ALLOW_EXTERNAL_AI="true" if ai else "false")
+    env = dict(os.environ, PDFA11Y_AUTO_OUT="off", TESSDATA_PREFIX=str(ROOT / "var/models/tessdata"))
+    if not ai:
+        env.update(PDFA11Y_LLM_PROVIDER="none", PDFA11Y_VLM_PROVIDER="none")
     left = min(PER_RUN, TOTAL_CAP - spent())
     if ai and left <= 0:
         print("BUDGET EXHAUSTED", cfg, name, flush=True)

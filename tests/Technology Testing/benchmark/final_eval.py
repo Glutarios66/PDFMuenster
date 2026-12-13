@@ -131,9 +131,11 @@ def _run_one(cfg: str, d: dict, retry_of: str | None = None) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     env = dict(os.environ, PDFA11Y_AUTO_OUT="off", PDFA11Y_PDFEVAL="off", TESSDATA_PREFIX=str(ROOT / "var/models/tessdata"),
-               PDFA11Y_ALLOW_EXTERNAL_AI="true" if ai else "false", PDFA11Y_MAX_CREDITS=f"{max(left, 0):.6f}", **extra)
+               PDFA11Y_MAX_CREDITS=f"{max(left, 0):.6f}", **extra)
     if ai:
         env["PDFA11Y_AI_TIMEOUT_S"] = "900"
+    else:
+        env.update(PDFA11Y_LLM_PROVIDER="none", PDFA11Y_VLM_PROVIDER="none")
     cmd = ["/usr/bin/time", "-l", "uv", "run", "--quiet", "pdfa11y", "process", d["file"], "-p", pipeline, "-o", str(out), "--no-cache", "--json"]
     t0 = time.time()
     try:

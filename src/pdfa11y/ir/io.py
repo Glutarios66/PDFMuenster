@@ -8,7 +8,7 @@ from typing import Any, Callable
 from .models import IR_SCHEMA_VERSION, DocumentIR
 
 # migrations: source version -> function that upgrades a raw dict by one step, returning (new_version, new_dict).
-# Every incompatible schema change bumps IR_SCHEMA_VERSION and adds a migration here (docs/ir.md).
+# Every incompatible schema change bumps IR_SCHEMA_VERSION and adds a migration here.
 Migration = Callable[[dict[str, Any]], tuple[str, dict[str, Any]]]
 MIGRATIONS: dict[str, Migration] = {}
 

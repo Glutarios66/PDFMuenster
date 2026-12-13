@@ -3,7 +3,7 @@
 **Accessible PDFs from existing PDFs. Open-source.**
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/)
-[![PDF/UA](https://img.shields.io/badge/PDF%2FUA-1%20%7C%202-green.svg)](docs/accessibility-requirements.md)
+[![PDF/UA](https://img.shields.io/badge/PDF%2FUA-1%20%7C%202-green.svg)](pdfeval/README.md)
 [![veraPDF](https://img.shields.io/badge/validated%20with-veraPDF%201.30-orange.svg)](https://verapdf.org/)
 
 PDFMuenster turns untagged or badly tagged PDFs into tagged PDFs with a real structure tree, alternative texts,
@@ -142,7 +142,7 @@ decide every requirement.
 > Scores in [0, 1], higher is better. `paddle_layout`, `doclayout_yolo`, `docling` and `opendataloader` take the
 > structure from the named tool and write it with PDFMuenster; `opendataloader_tagged` uses OpenDataLoader's own
 > tagged-PDF writer. GenAI: uniGPT (Universität Münster). For GPT.pdf, `baseline` uses an earlier output (the final
-> code produced a table defect there). Full protocol: [docs/evaluation.md](docs/evaluation.md).
+> code produced a table defect there).
 
 ## Which Pipeline Should I Use?
 
@@ -156,7 +156,8 @@ decide every requirement.
 | Scanned PDF | auto or baseline (OCR starts automatically) | Optional | `uv run pdfa11y process scan.pdf` |
 
 `auto` looks at the document (tags, scans, figures, tables, formulas) and picks one of the other pipelines. All 18
-pipelines: `uv run pdfa11y pipelines list` and [docs/pipelines.md](docs/pipelines.md).
+pipelines: `uv run pdfa11y pipelines list`. Pipelines are YAML files in `src/pdfa11y/config/pipelines/`. To build
+your own, copy one, edit it, check it with `uv run pdfa11y pipelines validate my.yaml` and run it with `-p my.yaml`.
 
 ## Quick Start
 
@@ -172,12 +173,23 @@ uv run pdfa11y capabilities                        # what is installed (veraPDF,
 
 ### REST API
 
+Every request needs an API key, except in the Docker container and with `PDFA11Y_API_AUTH=off` (local use only, never
+on a server reachable from the internet).
+
 ```bash
+uv run pdfa11y keys create --name "me" --admin     # prints the key once
 uv run pdfa11y serve --port 8000
-curl -X POST localhost:8000/jobs/remediate -F file=@report.pdf -F pipeline=auto
+
+curl -H "X-API-Key: pa11y_..." -F file=@report.pdf -F pipeline=auto localhost:8000/jobs/remediate
+curl -H "X-API-Key: pa11y_..." localhost:8000/runs/<run-id>                       # status
+curl -fH "X-API-Key: pa11y_..." -o out.pdf localhost:8000/runs/<run-id>/artifacts/output_pdf
 ```
 
-OpenAPI documentation: `http://127.0.0.1:8000/docs`. Full reference: [docs/api.md](docs/api.md).
+Processing is asynchronous: `POST /jobs/remediate` returns a job ID and run IDs, and the PDF can be downloaded once the
+run is `succeeded` or `partial`. Other endpoints: `/jobs/batch` (several files, field `files`), `/jobs/evaluate`
+(check only), `/jobs/compare` (several pipelines), `/runs/<run-id>/rerun` (rerun with edited alt texts or roles). Keys
+are managed with `pdfa11y keys create | list | revoke`; `--no-ai` creates a key without GenAI. Interactive
+documentation: `http://127.0.0.1:8000/docs`.
 
 ### Docker
 
@@ -190,12 +202,12 @@ The image contains veraPDF, Java and Tesseract. On Windows, use WSL 2.
 ## GenAI
 
 Without a GenAI provider, PDFMuenster runs fully offline with `baseline`, and `auto` stays on the rule-based pipelines.
-To enable GenAI, put your key in `.env` (template: `.env.example`) and allow sending document content:
+To enable GenAI, put your key in `.env` (template: `.env.example`). With a key, document content is sent to that
+provider:
 
 ```bash
-PDFA11Y_ALLOW_EXTERNAL_AI=true
-
 # AI config
+UNIGPT_API_KEY=...
 PDFA11Y_LLM_PROVIDER=unigpt
 PDFA11Y_LLM_MODEL=gemma-4-31B-it
 PDFA11Y_VLM_PROVIDER=unigpt
@@ -268,15 +280,10 @@ page. Visible changes are limited to text colours with too little contrast and f
 
 The step is skipped or the pipeline reports `unavailable`. PDFMuenster never reports a missing step as success.
 
-## Documentation
-
-- [Architecture](docs/architecture.md) and [processing pipeline](docs/processing-pipeline.md)
-- [Pipelines](docs/pipelines.md), [REST API](docs/api.md), [IR format](docs/ir.md)
-- [Accessibility requirements](docs/accessibility-requirements.md) and [evaluation](docs/evaluation.md)
-- [Limitations](docs/limitations.md) and [design decisions](docs/design-decisions.md)
-- [User guide (German)](docs/ANLEITUNG.md)
-
 ## Project
 
 PDFMuenster is part of the Master's thesis *Design and Implementation of an Open-Source API Framework for PDF
-Accessibility Using GenAI* (Universität Münster). Third-party licences: [docs/licensing.md](docs/licensing.md).
+Accessibility Using GenAI* (Universität Münster).
+
+The repository has no licence file yet. All Python dependencies are permissively licensed (MIT, BSD, Apache-2.0,
+MPL-2.0); veraPDF, Tesseract and the OCR engines run as separate programs. PyMuPDF (AGPL) is deliberately not used.

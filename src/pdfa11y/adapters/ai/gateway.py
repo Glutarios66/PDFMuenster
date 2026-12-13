@@ -83,7 +83,7 @@ def provider_status(role: str) -> dict[str, Any]:
     if ok and role == "vlm" and not prov.supports_vision:
         ok, why = False, f"{why}; model cannot see images, unusable for role '{role}'"
     allowed = prov.local or get_settings().allow_external_ai
-    detail = why if allowed else f"{why}; external transmission disabled (set PDFA11Y_ALLOW_EXTERNAL_AI=true)"
+    detail = why if allowed else f"{why}; external transmission disabled for this run"
     return {"available": bool(ok and allowed), "configured": ok, "transmission_allowed": allowed,
             "provider": prov.name, "model": prov.model, "local": prov.local, "detail": detail}
 

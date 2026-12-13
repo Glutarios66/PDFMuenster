@@ -1,7 +1,7 @@
 # Server der pdfa11y-API
 
 Dies ist Weg A zur API: der gemeinsame Server. Weg B ist der lokale Docker-Container (`Dockerfile`,
-`docker-compose.yml`, D41; Anleitung in `docs/ANLEITUNG.md` Abschnitt 12). Die VM nutzt den Container nicht: Dort
+`docker-compose.yml`, D41). Die VM nutzt den Container nicht: Dort
 läuft pdfa11y nativ mit denselben Ubuntu-Paketen.
 
 ## Neuer Server: Uni-OpenStack-VM (seit 2026-11-09)
