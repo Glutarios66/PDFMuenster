@@ -35,11 +35,35 @@ The command line tool is called `pdfa11y`.
 
 ## Get Started in 5 Minutes
 
-**Requires**: Python 3.12+ and [uv](https://docs.astral.sh/uv/). Optional: veraPDF (`brew install verapdf`) for
-PDF/UA validation.
+### Option 1: Docker (recommended)
+
+**Requires**: only [Docker](https://docs.docker.com/get-docker/) (Windows: Docker inside WSL 2). The image already
+contains veraPDF, Java, Tesseract, PDFMuenster and pdfeval.
 
 ```bash
-git clone <repository-url> && cd Accessibility_Project
+git clone https://github.com/Glutarios66/PDFMuenster.git && cd PDFMuenster
+docker compose up --build -d                       # first build takes a few minutes
+```
+
+The API now runs at `http://127.0.0.1:8000` (interactive documentation at `/docs`). To use the command line inside
+the container, put your PDF into the `work/` folder:
+
+```bash
+docker compose exec api pdfa11y process /work/my.pdf -o /work/out
+```
+
+`work/out/remediated.pdf` is the accessible PDF. For GenAI, add your key to `.env` (see [GenAI](#genai)) and run
+`docker compose up -d` again. RapidOCR and PaddleOCR download their models on the first scanned PDF. On Apple Silicon
+the image runs emulated (x86), so it is slower than a local installation.
+
+### Option 2: Local installation
+
+**Requires**: Python 3.12+ and [uv](https://docs.astral.sh/uv/). Optional: veraPDF (`brew install verapdf`) for
+PDF/UA validation and Tesseract (`brew install tesseract`) as OCR fallback. Without veraPDF, validation is reported as
+`not_run`.
+
+```bash
+git clone https://github.com/Glutarios66/PDFMuenster.git && cd PDFMuenster
 uv sync
 uv run pdfa11y process my.pdf -o out/
 ```
