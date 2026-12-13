@@ -79,6 +79,7 @@ uv run pdfa11y process my.pdf -o out/
 | **Existing tags are wrong or incomplete** | Usable tags are kept and repaired; unusable tags are rebuilt |
 | **Scanned pages contain no text** | OCR adds an invisible text layer that is tagged like normal text |
 | **Unclear whether the result is accessible** | Every output is checked with veraPDF and evaluated against 43 requirements (28 core, 15 supplemental) |
+| **Faulty document elements**: links are plain text or lead nowhere, no bookmarks, search and copy return wrong text | URLs, table of contents and references become working links, dead links are repaired, bookmarks are added, and text can be searched and copied correctly |
 
 ## Capability Matrix
 
@@ -86,7 +87,7 @@ uv run pdfa11y process my.pdf -o out/
 |------------|-----------|-------------|
 | **Structure** | | |
 | Headings with levels, paragraphs, lists | Yes | No |
-| Reading order (multi-column, side notes) | Yes | No |
+| Reading order (multi-column, side notes) | Yes | Optional |
 | Tables with header cells | Yes | Optional (complex tables) |
 | Footnotes, captions, links, form fields | Yes | No |
 | Headers, footers and page numbers as artifacts | Yes | No |
@@ -101,14 +102,30 @@ uv run pdfa11y process my.pdf -o out/
 | PDF/UA-1 and PDF/UA-2 output | Yes | No |
 | veraPDF validation | Yes | No |
 | Independent evaluation (pdfeval) | Yes | Optional (semantic part) |
-| **Limitations** | | |
-| Word, Excel, PowerPoint input | No | — |
-| GPU required | No | — |
 
 ## Benchmark
 
-14 real documents (213 pages: reports, theses, brochures, scientific papers, scans), evaluated with pdfeval 2.2.0 and
-veraPDF 1.30.0. Q combines the technical score T and the semantic score S (GenAI judge, one run).
+The evaluation used 109 PDFs. The main set has 44 PDFs: 14 real documents (213 pages: reports, theses, brochures,
+scientific papers, scans) and 30 one-page excerpts from the OpenDataLoader benchmark. Further sets checked the
+preservation of existing tags (4 tagged PDFs), OCR and PDF 2.0 (6 modified PDFs), and whether pdfeval detects
+deliberately inserted errors (7 PDFs). All outputs were evaluated with pdfeval 2.2.0 and veraPDF 1.30.0. Q combines
+the technical score T and the semantic score S (GenAI judge, one run).
+
+### PDFMuenster pipelines (44 documents)
+
+| Pipeline | Q | T | S | veraPDF passed |
+|----------|---|---|---|----------------|
+| Original PDF (unchanged) | 0.409 | 0.568 | 0.753 | 0/44 |
+| baseline (no GenAI) | 0.801 | 0.973 | 0.807 | 31/44 |
+| baseline + GenAI title | 0.817 | 0.974 | 0.852 | 31/43 |
+| figures (GenAI alt text) | 0.836 | 0.989 | 0.882 | 43/43 |
+| **hybrid** | **0.840** | 0.988 | **0.889** | **44/44** |
+| **auto** | 0.837 | 0.988 | 0.880 | **44/44** |
+
+With `auto`, 22 of the 44 outputs met all core requirements, 15 did not, and for 7 the evaluation could not
+decide every requirement.
+
+### Comparison with other tools (14 real documents)
 
 | Pipeline | Q | T | S | veraPDF passed | Median time per document |
 |----------|---|---|---|----------------|--------------------------|
@@ -178,8 +195,7 @@ To enable GenAI, put your key in `.env` (template: `.env.example`) and allow sen
 ```bash
 PDFA11Y_ALLOW_EXTERNAL_AI=true
 
-# uniGPT (Universität Münster)
-UNIGPT_API_KEY=...
+# AI config
 PDFA11Y_LLM_PROVIDER=unigpt
 PDFA11Y_LLM_MODEL=gemma-4-31B-it
 PDFA11Y_VLM_PROVIDER=unigpt
