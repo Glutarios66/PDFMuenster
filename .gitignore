@@ -9,3 +9,6 @@ fixtures/external/
 *.egg-info/
 .DS_Store
 work/
+/Test Files/
+/Test Files Mixed/
+/Test PDFs/
