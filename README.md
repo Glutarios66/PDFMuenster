@@ -1,14 +1,13 @@
 # PDFMuenster Remediation & Evaluation
 
-`pdfa11y` remediates **existing PDF files** (no LaTeX, Word or other source
+It remediates **original PDF files** (no LaTeX, Word or other source
 files needed) into new PDFs that contain a **real logical structure**:
 * a `StructTreeRoot`;
 * marked content with MCIDs;
-* a consistent `ParentTree` and OBJR links;
+* a consistent `ParentTree`
 * `/Alt`, `/Lang`, title and bookmarks.
 
-The result is checked by an internal structural checker and veraPDF, and evaluated independently by
-[`pdfeval`](pdfeval/README.md) against the 43 requirements of the thesis catalogue (28 core, 15 supplemental). Both
+The result is checked by PDFMuenster Evaluation checker and veraPDF. Against the 43 requirements of the thesis catalogue (28 core, 15 supplemental). Both
 belong to the Master's thesis *Design and Implementation of an Open-Source API Framework for PDF Accessibility Using
 GenAI*.
 
