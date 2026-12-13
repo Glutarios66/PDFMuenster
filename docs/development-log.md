@@ -1545,3 +1545,10 @@ thesis relevance.
   pdfeval tests: 158 passed; baseline smoke run on `report_figure.pdf` succeeded (2026-11-30). The code hash changes,
   so the next runs recompute cached stages.
 
+
+## 2026-12-13 README rewritten
+
+- README restructured after the pattern of the OpenDataLoader PDF README (short questions and answers, problem table,
+  capability matrix, benchmark, pipeline choice, quick start, FAQ). The project is named PDFMuenster there; the
+  package and CLI keep the name `pdfa11y`. Benchmark values from `results/e25_final/summary.json` (14 main Test Files).
+  Removed from the README: LiteLLM proxy, Ollama, experiment matrices, decision IDs, repository layout.
