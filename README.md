@@ -271,11 +271,6 @@ Details: [pdfeval/README.md](pdfeval/README.md).
 PDFMuenster sets the PDF/UA identification only if veraPDF validates the file. veraPDF checks the machine-checkable
 rules; whether alt texts or headings are meaningful is assessed by pdfeval.
 
-### Does PDFMuenster change how my document looks?
-
-Almost never. Tags, metadata and invisible text are added, and every tag points to content that is already on the
-page. Visible changes are limited to text colours with too little contrast and fonts that had to be embedded.
-
 ### What happens if a GenAI provider fails?
 
 The step is skipped or the pipeline reports `unavailable`. PDFMuenster never reports a missing step as success.
