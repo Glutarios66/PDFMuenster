@@ -1,4 +1,4 @@
-# pdfa11y — open-source PDF accessibility remediation framework
+# PDFMuenster Remediation & Evaluation
 
 `pdfa11y` remediates **existing PDF files** (no LaTeX, Word or other source
 files needed) into new PDFs that contain a **real logical structure**:
